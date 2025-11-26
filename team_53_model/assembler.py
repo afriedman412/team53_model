@@ -147,6 +147,8 @@ class Pops:
         })
 
     def _assemble_df(self):
+        assert len(self.df.filter(
+            regex="perf").columns) == 0, "df already contains embeddings!"
         self.df = self.df.join(self.embeddings)
         self._update_modeling_cols()
         return self.df
@@ -191,7 +193,8 @@ class Pops:
             self.price_model._fold_models[0])
         self.occ_explainer = shap.TreeExplainer(self.occ_model._fold_models[0])
         # guessing RevenueModeler wraps a tree model as .model_
-        self.rev_explainer = shap.TreeExplainer(self.rev_model.model)
+        self.rev_explainer = shap.TreeExplainer(
+            self.rev_model.model._fold_models[0])
         return
 
     def shap_price(self, df_input: pd.DataFrame):
@@ -264,7 +267,8 @@ class Pops:
         # 3. Save embeddings (optional)
         # -------------------------------
         if save_embeddings and getattr(self, "embeddings", None) is not None:
-            self.embeddings.to_parquet(path / "embeddings.parquet")
+            emb = self.embeddings.astype("float64")
+            emb.to_parquet(path / "embeddings.parquet")
 
         # -------------------------------
         # 4. Optional metadata file

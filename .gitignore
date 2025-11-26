@@ -1,6 +1,7 @@
 # -- custom --
 *.pkl
 data/
+saved/
 
 # --- Python ---
 __pycache__/

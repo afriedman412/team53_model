@@ -306,8 +306,6 @@ class PerformanceGraphEmbedderV3:
         Load a PerformanceGraphEmbedder saved with Embedder.save().
         Restores all scalers, matrices, trees, embeddings, and config.
         """
-        import joblib
-        from pathlib import Path
 
         payload = joblib.load(path)
 
