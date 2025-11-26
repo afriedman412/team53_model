@@ -1,6 +1,6 @@
 import numpy as np
-from base_model import LightGBMRegressorCV
-from config import MODEL_DATA
+from team_53_model.base_model import LightGBMRegressorCV
+from team_53_model.config import MODEL_DATA
 
 
 class RevenueModeler:

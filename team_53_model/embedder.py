@@ -6,7 +6,7 @@ import joblib
 from pathlib import Path
 import json
 from typing import List, Dict
-from config import (
+from team_53_model.config import (
     PERF_FEATS,
     STRUCTURAL_FEATS,
     DISTANCE_BANDS  # e.g. [1.0, 3.0, 8.0] in km

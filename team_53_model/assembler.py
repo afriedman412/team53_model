@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 from typing import List
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
-from config import PERF_FEATS, STRUCTURAL_FEATS, DF_PATH, MODEL_DATA
-from embedder import PerformanceGraphEmbedderV3
-from base_model import LightGBMRegressorCV
-from rev_modeler import RevenueModeler
+from team_53_model.config import PERF_FEATS, STRUCTURAL_FEATS, DF_PATH, MODEL_DATA
+from team_53_model.embedder import PerformanceGraphEmbedderV3
+from team_53_model.base_model import LightGBMRegressorCV
+from team_53_model.rev_modeler import RevenueModeler
 
 
 class Pops:
@@ -100,6 +100,9 @@ class Pops:
 
         rm.fit(X_corr, y_corr)
         self.rev_model = rm
+
+        print("*** BUILDING SHAP TREES")
+        self._build_shap_trees()
         return
 
     def predict(self, df_input: pd.DataFrame) -> pd.DataFrame:
@@ -181,7 +184,7 @@ class Pops:
         model.fit(X, y)
         return model
 
-    def build_shap_models(self):
+    def _build_shap_trees(self):
         import shap
         # pick one fold as representative (or average later if you want)
         self.price_explainer = shap.TreeExplainer(
@@ -189,6 +192,7 @@ class Pops:
         self.occ_explainer = shap.TreeExplainer(self.occ_model._fold_models[0])
         # guessing RevenueModeler wraps a tree model as .model_
         self.rev_explainer = shap.TreeExplainer(self.rev_model.model)
+        return
 
     def shap_price(self, df_input: pd.DataFrame):
         if not hasattr(self, "price_explainer") or self.price_explainer is None:
